@@ -865,3 +865,5 @@ select {
     gap: 0.8rem;
   }
 }
+
+.record .map-link { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }

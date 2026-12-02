@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { loadSetupViews, renderSetup } from "./setup.mjs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
@@ -11,6 +12,10 @@ vm.runInNewContext(
 );
 const protocols = context.window.CUB_PROTOCOLS;
 const domain = "https://protocols.ursalabs.ai/";
+const setupViews = loadSetupViews(
+  protocols,
+  process.argv.includes("--refresh-decks"),
+);
 const escape = (value) =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -41,10 +46,17 @@ function header(base) {
     <nav aria-label="Main navigation"><a class="library-nav" href="${base}">Library</a><a class="btn primary" href="${base}contribute/">${icon("plus")}Contribute</a></nav>
   </div></header>`;
 }
-function page({ base = "./", title, summary, body, canonical }) {
+function page({
+  base = "./",
+  title,
+  summary,
+  body,
+  canonical,
+  hasDeck = false,
+}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>${e(title)}</title><meta name="description" content="${e(summary)}"><link rel="canonical" href="${e(canonical)}">
-    <link rel="icon" href="${base}assets/favicon.svg"><link rel="stylesheet" href="${base}library.css"><script src="${base}app.js" defer></script></head><body>
+    <link rel="icon" href="${base}assets/favicon.svg"><link rel="stylesheet" href="${base}library.css">${hasDeck ? `<link rel="stylesheet" href="${base}deck-view.css"><script src="${base}deck-view.js" defer></script>` : ""}<script src="${base}app.js" defer></script></head><body>
     ${header(base)}${body}<footer class="foot"><div class="shell foot-inner"><a href="https://www.ursalabs.ai/">Ursa Labs</a>
     <a href="https://github.com/Ursa-Laboratories/CubOS">CubOS on GitHub</a><a href="${base}files/CUBOS-LICENSE.txt">MIT license notice</a>
     <a href="${base}contribute/">Contribute a protocol</a></div></footer></body></html>\n`;
@@ -80,18 +92,10 @@ function row(protocol) {
   ].join(" ");
   return `<li class="record" data-slug="${e(protocol.slug)}" data-category="${e(protocol.category)}" data-date="${e(protocol.date)}" data-search="${e(terms)}">
     ${diagram(protocol.category)}<div class="record-body"><span class="kind">${e(protocol.category)}</span><h3><a href="p/${e(protocol.slug)}/">${e(protocol.title)}</a></h3>
-    <p>${e(protocol.summary)}</p><div class="meta"><span>${e(protocol.equipment[0])}</span><span>${plural(protocol.steps.length, "stage")}</span></div></div>${saveButton(protocol)}</li>`;
+    <p>${e(protocol.summary)}</p><div class="meta"><span>${e(protocol.equipment[0])}</span><span>${plural(protocol.steps.length, "stage")}</span><a class="map-link" href="p/${e(protocol.slug)}/#deck" aria-label="View deck for ${e(protocol.title)}">View deck</a></div></div>${saveButton(protocol)}</li>`;
 }
 function list(items) {
   return `<ul class="plain">${items.map((item) => `<li>${e(item)}</li>`).join("")}</ul>`;
-}
-function dependencyItem(dependency) {
-  if (!/^https?:\/\//i.test(dependency)) return `<li>${e(dependency)}</li>`;
-  const filename = path.basename(new URL(dependency).pathname) || dependency;
-  return `<li><a href="${e(dependency)}">${e(filename)}</a></li>`;
-}
-function dependencies(items = []) {
-  return `<ul class="plain">${items.map(dependencyItem).join("")}</ul>`;
 }
 const search = `<label class="searchbox">${icon("search")}<input id="search" type="search" autocomplete="off" aria-label="Search protocols" placeholder="Search the library"><kbd aria-hidden="true">/</kbd></label>`;
 const mobileCollection = `<label class="mobile-collection">Collection <select id="mobile-collection"><option value="">All protocols</option>${categories.map((category) => `<option value="${e(category)}">${e(category)}</option>`).join("")}<option value="__saved">Saved protocols</option></select></label>`;
@@ -136,15 +140,17 @@ for (const protocol of protocols) {
     .join("");
   const body = `<main id="main" class="shell detail" data-protocol="${e(protocol.slug)}" data-revision="${e(protocol.revision)}"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Library</a><span>/</span><a href="../../?category=${encodeURIComponent(protocol.category)}">${e(protocol.category)}</a></nav>
     <div class="detail-head"><div><p class="kind">${e(protocol.category)}</p><h1>${e(protocol.title)}</h1><p class="intro">${e(protocol.summary)}</p><div class="byline">${e(protocol.author)} <span>·</span> <span>Source snapshot date: ${e(sourceDate(protocol.date))}</span></div></div>${diagram(protocol.category)}</div>
-    <div class="detail-actions"><a class="btn primary" href="${url}" download>${icon("download")}Download YAML</a>${saveButton(protocol, true)}<button id="share" class="btn secondary">${icon("copy")}Copy link</button><a class="textlink" href="../../contribute/?from=${e(protocol.slug)}">Adapt protocol</a></div>
+    <div class="detail-actions"><a class="btn primary" href="${url}" download>${icon("download")}Download protocol</a>${saveButton(protocol, true)}<button id="share" class="btn secondary">${icon("copy")}Copy link</button><a class="textlink" href="../../contribute/?from=${e(protocol.slug)}">Adapt protocol</a></div>
+    ${renderSetup(setupViews[protocol.slug], e)}
     <div class="detail-grid"><article class="method"><h2>Method</h2><div class="check-status"><span id="stage-progress" role="status">0 of ${protocol.steps.length} stages checked</span><button id="clear-progress" hidden>Reset checklist</button></div><ol>${steps}</ol>
-    <h2>Validation notes</h2><p>${e(protocol.status)}</p><h2>Protocol file</h2><a class="file-row" href="${url}">${icon("file")}<code>${e(path.basename(protocol.file))}</code></a><p><a href="../../files/CUBOS-LICENSE.txt">MIT license notice</a></p></article>
-    <aside class="setup"><h2>Equipment</h2>${list(protocol.equipment)}<h2>Materials</h2>${list(protocol.materials)}<h2>Setup</h2>${dependencies(protocol.dependencies)}<h2>Source</h2><p><a href="${e(protocol.source)}">View revision <code>${e(protocol.revision)}</code></a></p><p><a href="${e(history)}">Version history</a></p></aside></div></main>`;
+    <h2>Validation notes</h2><p>${e(protocol.status)}</p></article>
+    <aside class="setup"><h2>Equipment</h2>${list(protocol.equipment)}<h2>Materials</h2>${list(protocol.materials)}<h2>Source</h2><p><a href="${e(protocol.source)}">View revision <code>${e(protocol.revision)}</code></a></p><p><a href="${e(history)}">Version history</a></p></aside></div></main>`;
   fs.writeFileSync(
     path.join(details, "index.html"),
     page({
       title: `${protocol.title} · CUB protocols`,
       base: "../../",
+      hasDeck: true,
       summary: protocol.summary,
       body,
       canonical: `${domain}p/${protocol.slug}/`,

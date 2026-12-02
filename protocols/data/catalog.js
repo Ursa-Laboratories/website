@@ -25,10 +25,6 @@ window.CUB_PROTOCOLS = [
     date: "2026-11-22",
     author: "Ursa Labs",
     tags: ["camera", "lights", "dry-run", "PANDA"],
-    dependencies: [
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/gantry/cub_xl_panda_imaging.yaml",
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/deck/panda_deck.yaml",
-    ],
     status:
       "Dry-run ready. Physical camera focus and framing require local verification.",
   },
@@ -62,11 +58,6 @@ window.CUB_PROTOCOLS = [
     date: "2026-11-22",
     author: "Ursa Labs",
     tags: ["water", "rinse", "pipette", "mock-mode", "PANDA"],
-    dependencies: [
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/gantry/cub_xl_panda_pipetting_mock.yaml",
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/deck/panda_imported_deck_pipetting_mock.yaml",
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/deck/panda_initial_fluids.yaml",
-    ],
     status:
       "Mock-mode example. It requires a locally calibrated deck and explicit liquid-safety checks before hardware use.",
   },
@@ -93,10 +84,6 @@ window.CUB_PROTOCOLS = [
     date: "2026-11-22",
     author: "Ursa Labs",
     tags: ["dry-run", "bring-up", "hover", "PANDA"],
-    dependencies: [
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/deck/panda_imported_deck.yaml",
-      "CubXL/PANDA gantry calibration",
-    ],
     status:
       "Dry positional tour. Check calibration, clearance, and emergency-stop readiness locally.",
   },
@@ -125,10 +112,6 @@ window.CUB_PROTOCOLS = [
     date: "2026-11-22",
     author: "Ursa Labs",
     tags: ["dry-run", "bring-up", "gantry", "PANDA"],
-    dependencies: [
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/gantry/cub_xl_panda_home_origin.yaml",
-      "Calibrated home-origin frame",
-    ],
     status:
       "Bring-up example. Complete site-specific calibration and preflight checks before using hardware.",
   },
@@ -136,18 +119,18 @@ window.CUB_PROTOCOLS = [
     slug: "filmetrics-noncontact-scan",
     title: "Filmetrics non-contact scan",
     summary:
-      "Runs a single optical measurement 10 mm above a plate surface in the deck-origin frame.",
+      "Measures each well of a 96-well plate with the Filmetrics instrument 10 mm above the plate surface.",
     category: "Optical measurement",
     equipment: ["Cub gantry", "Filmetrics instrument"],
     materials: ["Plate with a compatible measurement surface"],
     steps: [
       {
         title: "Position",
-        body: "Use the deck-origin plate coordinate and approach at the configured non-contact height.",
+        body: "Approach plate_1 in the deck-origin frame at the configured non-contact height.",
       },
       {
         title: "Measure",
-        body: "Run the Filmetrics measure method with both action and interwell scan heights at 10 mm.",
+        body: "Measure A1 through H12 in row-major order. Both the measurement and interwell scan heights are 10 mm.",
       },
     ],
     file: "files/scan.yaml",
@@ -157,11 +140,6 @@ window.CUB_PROTOCOLS = [
     date: "2026-11-22",
     author: "Ursa Labs",
     tags: ["filmetrics", "optical", "non-contact", "measurement"],
-    dependencies: [
-      "CubOS deck-origin configuration",
-      "plate_1 labware definition",
-      "Filmetrics instrument configuration",
-    ],
     status:
       "Example configuration. Check instrument availability, calibration, and plate clearance locally.",
   },
@@ -199,10 +177,6 @@ window.CUB_PROTOCOLS = [
     date: "2026-11-22",
     author: "Ursa Labs",
     tags: ["transfer", "pipette", "offline", "digital-sim"],
-    dependencies: [
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/tests/fixtures/configs/pipette_tip_transfer/gantry.yaml",
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/tests/fixtures/configs/pipette_tip_transfer/deck.yaml",
-    ],
     status:
       "Offline-only fixture configured for /dev/null. Use the supplied gantry and deck for simulation.",
   },
@@ -237,10 +211,6 @@ window.CUB_PROTOCOLS = [
     date: "2026-11-22",
     author: "Ursa Labs",
     tags: ["multi-dispense", "pipette", "offline", "digital-sim"],
-    dependencies: [
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/tests/fixtures/configs/pipette_tip_transfer/gantry.yaml",
-      "https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/tests/fixtures/configs/pipette_tip_transfer/deck.yaml",
-    ],
     status:
       "Offline-only example. Use the adjacent fixture gantry and deck files for digital simulation.",
   },

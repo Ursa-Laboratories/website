@@ -15,4 +15,4 @@ node protocols/build.mjs
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/protocols/ to review your changes. Include the generated library index, method pages and sitemap in the website commit. GitHub Pages serves the committed files. The subdomain's Vercel project uses protocols as its root and regenerates the same pages from main.
+Open http://127.0.0.1:8000/protocols/ to review your changes. Include the generated library index, method pages and sitemap in the website commit. GitHub Pages serves the committed files. The Vercel project ursa-cub-protocols serves these same published pages through the routes in scripts/protocols-domain/vercel.json. Catalog updates reach both addresses through the normal website release. Only changes to the domain routing need a separate Vercel deployment.

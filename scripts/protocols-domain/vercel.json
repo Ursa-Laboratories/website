@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/", "destination": "https://www.ursalabs.ai/protocols/index.html" },
+    { "source": "/p/:slug/", "destination": "https://www.ursalabs.ai/protocols/p/:slug/index.html" },
+    { "source": "/contribute/", "destination": "https://www.ursalabs.ai/protocols/contribute/index.html" },
+    { "source": "/:path*", "destination": "https://www.ursalabs.ai/protocols/:path*" }
+  ]
+}

@@ -1,0 +1,81 @@
+/* Guide cards on the Build It page. */
+.station-guides,
+.hardware-guides {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.station-guides {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.hardware-guides {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+.station-guide,
+.hardware-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.station-guide h3,
+.hardware-guide h4 {
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+.station-guide h3 { font-size: 1.3rem; }
+.hardware-guide h4 { font-size: 1.05rem; }
+.station-guide h3 a,
+.hardware-guide { color: inherit; text-decoration: none; }
+.station-guide h3 a:hover,
+.hardware-guide:hover h4 { color: var(--blue-dark); text-decoration: underline; }
+.hardware-guide:hover { border-color: var(--blue); }
+.station-guide :focus-visible,
+.hardware-guide:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.guide-thumb {
+  display: block;
+  width: min(100%, 13.75rem);
+  height: 8.75rem;
+  object-fit: contain;
+  object-position: left center;
+  margin: .8rem 0 1rem;
+}
+.hardware-guide .guide-thumb {
+  width: min(100%, 10rem);
+  height: 6.25rem;
+  margin: .65rem 0 .8rem;
+}
+.guide-info { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.guide-info p { margin: 0 0 .45rem; }
+.guide-info .guide-model { color: var(--ink); font-weight: 650; }
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1rem;
+  margin-top: auto;
+  padding-top: .75rem;
+}
+.guide-links,
+.guide-extras { font-size: .88rem; }
+.guide-links a,
+.guide-extras a { color: var(--blue-dark); text-underline-offset: .18em; }
+.guide-open { font-weight: 700; }
+.guide-extras {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  margin-top: .85rem;
+  padding-top: .7rem;
+}
+.guide-downloads { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .7rem; }
+.guide-extras summary { cursor: pointer; font-weight: 650; }
+.guide-extras ol { padding-left: 1.5rem; margin: .6rem 0 0; }
+.guide-extras li { margin-top: .45rem; }
+.guide-extras li span { display: block; color: var(--muted); font-size: .8rem; }
+.hardware-guide-meta { margin-top: auto; color: var(--muted); font-size: .84rem; line-height: 1.4; }

@@ -10,6 +10,7 @@
     <title>Build Guides | Ursa Laboratories</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=ursa-logo-2" />
     <link rel="stylesheet" href="styles.css?v=ursa-logo-1" />
+    <link rel="stylesheet" href="styles/build-guides.css" />
 <!-- Ursa site metadata -->
     <link rel="canonical" href="https://www.ursalabs.ai/build.html" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -76,27 +77,68 @@
 
         <div class="build-sub" id="build-process">
           <h2>Complete station builds</h2>
-          <div class="build-process-card">
-            <div class="build-process-head">
-              <p class="eyebrow">Genmitsu 3018-PROVer V2 · Sartorius Picus 2</p>
-              <h3>Build a Little Dipper</h3>
-            </div>
-            <div>
-              <p class="build-note">Build a Little Dipper with a Sartorius Picus 2 and a four-slot modular deck. The guide covers assembly, calibration, and a first water transfer.</p>
-              <a class="build-card-cta" href="assets/docs/little-dipper.pdf?release=c7da42d15f">Read the Little Dipper build guide (PDF, 18 pages) &rarr;</a>
-              <a class="build-card-cta" href="https://github.com/Ursa-Laboratories/Cubware/raw/refs/heads/main/cub/little_dipper/LittleDipper.3mf">Download the complete print kit (3MF) &darr;</a>
-              <a class="build-card-cta" href="https://github.com/Ursa-Laboratories/Cubware/raw/refs/heads/main/cub/little_dipper/LittleDipperSTLs.zip">Download all 22 STLs (ZIP) &darr;</a>
-            </div>
+          <div class="station-guides">
+            <article class="station-guide">
+              <h3><a href="assets/docs/little-dipper.pdf?release=c7da42d15f">Little Dipper</a></h3>
+              <img class="guide-thumb" src="assets/guide-previews/little-dipper.webp" width="220" height="140" alt="Little Dipper with its mounted Sartorius pipette" decoding="async" />
+              <div class="guide-info">
+                <p class="guide-model">Genmitsu 3018-PROVer V2</p>
+                <p>Mount the Sartorius Picus 2, install the four-slot modular deck, and calibrate for a first water transfer.</p>
+              </div>
+              <div class="guide-links">
+                <a class="guide-open" href="assets/docs/little-dipper.pdf?release=c7da42d15f">Build guide (PDF, 18 pages) &rarr;</a>
+                <a href="assets/docs/little-dipper.pdf?release=c7da42d15f#page=3">Bill of materials</a>
+              </div>
+              <div class="guide-extras guide-downloads"><strong>Print files</strong> <a href="https://github.com/Ursa-Laboratories/Cubware/raw/refs/heads/main/cub/little_dipper/LittleDipper.3mf">Complete kit (3MF)</a> <a href="https://github.com/Ursa-Laboratories/Cubware/raw/refs/heads/main/cub/little_dipper/LittleDipperSTLs.zip">22 STLs (ZIP)</a></div>
+            </article>
+            <article class="station-guide">
+              <h3><a href="docs/cub-asmi-build.html">Cub with ASMI indenter</a></h3>
+              <img class="guide-thumb" src="assets/guide-previews/cub-asmi.webp" width="220" height="140" alt="ASMI force sensor mounted on the compact Cub gantry" decoding="async" />
+              <div class="guide-info">
+                <p class="guide-model">Genmitsu 3018-PROVer V2</p>
+                <p>About 8 hours · No soldering · Mac or Windows</p>
+              </div>
+              <div class="guide-links">
+                <a class="guide-open" href="docs/cub-asmi-build.html">Build guide &rarr;</a>
+                <a href="docs/cub-asmi-build.html#bom">Bill of materials</a>
+              </div>
+              <details class="guide-extras">
+                <summary>Assembly steps</summary>
+                <ol type="A">
+                    <li><a href="docs/cub-asmi-1-gantry.html">Assemble the gantry</a> <span>4 hours</span></li>
+                    <li><a href="docs/cub-asmi-2-sensor-mount.html">Mount the ASMI force sensor</a> <span>90 minutes</span></li>
+                    <li><a href="docs/cub-asmi-3-bring-up.html">Bring up the gantry</a> <span>60 minutes</span></li>
+                    <li><a href="docs/cub-asmi-4-install-cubos.html">Install CubOS</a> <span>30 minutes</span></li>
+                    <li><a href="docs/cub-asmi-5-calibrate.html">Calibrate the gantry</a> <span>30 minutes</span></li>
+                    <li><a href="docs/cub-asmi-6-labware.html">Calibrate labware</a> <span>10 minutes per plate</span></li>
+                </ol>
+              </details>
+            </article>
+            <article class="station-guide">
+              <h3><a href="docs/cubxl-asmi-build.html">CubXL with ASMI indenter</a></h3>
+              <img class="guide-thumb" src="assets/guide-previews/cubxl-asmi.webp" width="220" height="140" alt="CubXL with an ASMI indenter above the plate holder" decoding="async" />
+              <div class="guide-info">
+                <p class="guide-model">Genmitsu PROVerXL 4030 V2</p>
+                <p>About 10 hours · No soldering · Mac or Windows</p>
+              </div>
+              <div class="guide-links">
+                <a class="guide-open" href="docs/cubxl-asmi-build.html">Build guide &rarr;</a>
+                <a href="docs/cubxl-asmi-build.html#bom">Bill of materials</a>
+              </div>
+              <details class="guide-extras">
+                <summary>Assembly steps</summary>
+                <ol type="A">
+                    <li><a href="docs/cubxl-asmi-1-gantry.html">Assemble the gantry</a> <span>6 hours</span></li>
+                    <li><a href="docs/cubxl-asmi-2-sensor-mount.html">Mount the ASMI force sensor and plate holder</a> <span>90 minutes</span></li>
+                    <li><a href="docs/cubxl-asmi-3-bring-up.html">Bring up the gantry</a> <span>60 minutes</span></li>
+                    <li><a href="docs/cubxl-asmi-4-install-cubos.html">Install CubOS</a> <span>30 minutes</span></li>
+                    <li><a href="docs/cubxl-asmi-5-calibrate.html">Calibrate the gantry</a> <span>30 minutes</span></li>
+                    <li><a href="docs/cubxl-asmi-6-labware.html">Calibrate labware</a> <span>10 minutes per plate</span></li>
+                </ol>
+              </details>
+            </article>
           </div>
-<div class="build-process-card">
-<div class="build-process-head"><p class="eyebrow">Cub + ASMI · Genmitsu 3018-PROVer V2</p><h3><a href="docs/cub-asmi-build.html">Build a Cub with the ASMI indenter</a></h3><p class="build-note">About 8 hours total · no soldering · Mac or Windows</p><p class="build-note"><a href="docs/cub-asmi-build.html#bom">Bill of materials</a></p><a class="build-card-cta" href="docs/cub-asmi-build.html">Start the build &rarr;</a></div>
-<ol class="wiki-cards wiki-cards--compact"><li><a href="docs/cub-asmi-1-gantry.html"><span class="wiki-nav-letter">A</span><strong>Assemble the gantry</strong><span class="wiki-card-time">4 hours</span></a></li><li><a href="docs/cub-asmi-2-sensor-mount.html"><span class="wiki-nav-letter">B</span><strong>Mount the ASMI force sensor</strong><span class="wiki-card-time">90 minutes</span></a></li><li><a href="docs/cub-asmi-3-bring-up.html"><span class="wiki-nav-letter">C</span><strong>Bring up the gantry</strong><span class="wiki-card-time">60 minutes</span></a></li><li><a href="docs/cub-asmi-4-install-cubos.html"><span class="wiki-nav-letter">D</span><strong>Install CubOS</strong><span class="wiki-card-time">30 minutes</span></a></li><li><a href="docs/cub-asmi-5-calibrate.html"><span class="wiki-nav-letter">E</span><strong>Calibrate the gantry</strong><span class="wiki-card-time">30 minutes</span></a></li><li><a href="docs/cub-asmi-6-labware.html"><span class="wiki-nav-letter">F</span><strong>Calibrate labware</strong><span class="wiki-card-time">10 minutes per plate</span></a></li></ol>
-</div>
-<div class="build-process-card">
-<div class="build-process-head"><p class="eyebrow">CubXL + ASMI · Genmitsu PROVerXL 4030 V2</p><h3><a href="docs/cubxl-asmi-build.html">Build a CubXL with the ASMI indenter</a></h3><p class="build-note">About 10 hours total · no soldering · Mac or Windows</p><p class="build-note"><a href="docs/cubxl-asmi-build.html#bom">Bill of materials</a></p><a class="build-card-cta" href="docs/cubxl-asmi-build.html">Start the build &rarr;</a></div>
-<ol class="wiki-cards wiki-cards--compact"><li><a href="docs/cubxl-asmi-1-gantry.html"><span class="wiki-nav-letter">A</span><strong>Assemble the gantry</strong><span class="wiki-card-time">6 hours</span></a></li><li><a href="docs/cubxl-asmi-2-sensor-mount.html"><span class="wiki-nav-letter">B</span><strong>Mount the ASMI force sensor and plate holder</strong><span class="wiki-card-time">90 minutes</span></a></li><li><a href="docs/cubxl-asmi-3-bring-up.html"><span class="wiki-nav-letter">C</span><strong>Bring up the gantry</strong><span class="wiki-card-time">60 minutes</span></a></li><li><a href="docs/cubxl-asmi-4-install-cubos.html"><span class="wiki-nav-letter">D</span><strong>Install CubOS</strong><span class="wiki-card-time">30 minutes</span></a></li><li><a href="docs/cubxl-asmi-5-calibrate.html"><span class="wiki-nav-letter">E</span><strong>Calibrate the gantry</strong><span class="wiki-card-time">30 minutes</span></a></li><li><a href="docs/cubxl-asmi-6-labware.html"><span class="wiki-nav-letter">F</span><strong>Calibrate labware</strong><span class="wiki-card-time">10 minutes per plate</span></a></li></ol>
-</div>
-</div>
+        </div>
 
         <div class="build-sub" id="build-cad">
           <h3>CAD assembly</h3>
@@ -129,28 +171,83 @@
         </div>
 
         <div class="build-sub" id="guide-library">
-<h2>Guides</h2>
-<p class="build-note">Gantry assembly, instrument mounts and calibration instructions. Match the gantry model and part revision to your kit before starting.</p>
-<h3>Gantry assembly</h3><div class="guide-library">
-<a href="docs/cub-gantry-build.html"><span>Gantry assembly</span><strong>Cub · full assembly</strong><span>3018-PROVer V2 · Rev. 0 &rarr;</span></a>
-<a href="docs/cubxl-gantry-build.html"><span>Gantry assembly</span><strong>CubXL · gantry &amp; ASMI</strong><span>PROVerXL 4030 V2 · Rev. 2 &rarr;</span></a>
-<a href="docs/cubxl-2-gantry-build.html"><span>Gantry assembly</span><strong>CubXL 2.0 · gantry</strong><span>4040-PRO MAX · Rev. 0 &rarr;</span></a>
-<a href="docs/panda-gantry-build.html"><span>Gantry assembly</span><strong>PANDA · gantry &amp; wiring</strong><span>PROVerXL 4030 V2 · legacy Rev. 0 &rarr;</span></a>
-</div>
-<h3>Instruments & deck mounts</h3><div class="guide-library">
-<a href="docs/cub-vernier-mount.html"><span>Instruments &amp; deck mounts</span><strong>Cub Vernier force-sensor mount</strong><span>Dovetail mount · Rev. 0 &rarr;</span></a>
-<a href="docs/cubxl-vernier-mount.html"><span>Instruments &amp; deck mounts</span><strong>CubXL Vernier force-sensor mount</strong><span>Base and cover · Rev. 4 &rarr;</span></a>
-<a href="docs/cubxl-asmi-wellplate-holder.html"><span>Instruments &amp; deck mounts</span><strong>CubXL ASMI wellplate holder</strong><span>96-well plate · mounting instructions &rarr;</span></a>
-<a href="docs/cubxl-hamilton-holder.html"><span>Instruments &amp; deck mounts</span><strong>CubXL Hamilton heater/cooler holder</strong><span>Plate holder · mounting instructions &rarr;</span></a>
-<a href="docs/opentrons-pipette-setup.html"><span>Instruments &amp; deck mounts</span><strong>Opentrons OT-2 pipette</strong><span>CubXL+ / PANDA · build and wiring &rarr;</span></a>
-<a href="docs/vial-capper-decapper-build.html"><span>Instruments &amp; deck mounts</span><strong>Vial capper / decapper</strong><span>CubXL+ / PANDA · parts and assembly &rarr;</span></a>
-</div>
-<h3>Calibration blocks</h3><div class="guide-library">
-<a href="docs/cub-calibration.html"><span>Calibration blocks</span><strong>Cub calibration block</strong><span>Compact platform &rarr;</span></a>
-<a href="docs/cubxl-calibration.html"><span>Calibration blocks</span><strong>CubXL calibration block</strong><span>ASMI deck &rarr;</span></a>
-<a href="docs/cubxl-plus-calibration.html"><span>Calibration blocks</span><strong>CubXL+ calibration block</strong><span>PANDA deck &rarr;</span></a>
-</div>
-</div>
+          <h2>Hardware guides</h2>
+          <p class="build-note">Gantry assembly, instrument mounts and calibration instructions. Match the gantry model and part revision to your kit before starting.</p>
+          <h3>Gantry assembly</h3>
+          <div class="hardware-guides">
+            <a class="hardware-guide" href="docs/cub-gantry-build.html">
+              <h4>Cub · full assembly</h4>
+              <img class="guide-thumb" src="assets/guide-previews/cub-gantry.webp" width="220" height="140" alt="Assembled Cub gantry" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">3018-PROVer V2 · Rev. 0 <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/cubxl-gantry-build.html">
+              <h4>CubXL · gantry &amp; ASMI</h4>
+              <img class="guide-thumb" src="assets/guide-previews/cubxl-asmi.webp" width="220" height="140" alt="Assembled 4030 gantry with ASMI indenter" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">PROVerXL 4030 V2 · Rev. 2 <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/cubxl-2-gantry-build.html">
+              <h4>CubXL 2.0 · gantry</h4>
+              <img class="guide-thumb" src="assets/guide-previews/cubxl-4040.webp" width="220" height="140" alt="Genmitsu 4040-PRO MAX gantry" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">4040-PRO MAX · Rev. 0 <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/panda-gantry-build.html">
+              <h4>PANDA · gantry &amp; wiring</h4>
+              <img class="guide-thumb" src="assets/guide-previews/panda-gantry.webp" width="220" height="140" alt="PANDA gantry with Y-axis drag chain brackets" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">PROVerXL 4030 V2 · legacy Rev. 0 <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+          <h3>Instruments &amp; deck mounts</h3>
+          <div class="hardware-guides">
+            <a class="hardware-guide" href="docs/cub-vernier-mount.html">
+              <h4>Cub Vernier force-sensor mount</h4>
+              <img class="guide-thumb" src="assets/guide-previews/cub-vernier.webp" width="220" height="140" alt="Vernier sensor in the Cub mount" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">Dovetail mount · Rev. 0 <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/cubxl-vernier-mount.html">
+              <h4>CubXL Vernier force-sensor mount</h4>
+              <img class="guide-thumb" src="assets/guide-previews/cubxl-vernier.webp" width="220" height="140" alt="Vernier sensor and CubXL mount" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">Base and cover · Rev. 4 <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/cubxl-asmi-wellplate-holder.html">
+              <h4>CubXL ASMI wellplate holder</h4>
+              <img class="guide-thumb" src="assets/guide-previews/asmi-plate-holder.webp" width="220" height="140" alt="Wellplate holder on the CubXL deck" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">96-well plate · mounting instructions <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/cubxl-hamilton-holder.html">
+              <h4>CubXL Hamilton heater/cooler holder</h4>
+              <img class="guide-thumb" src="assets/guide-previews/hamilton-holder.webp" width="220" height="140" alt="Hamilton heater/cooler mounting brackets" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">Plate holder · mounting instructions <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/opentrons-pipette-setup.html">
+              <h4>Opentrons OT-2 pipette</h4>
+              <img class="guide-thumb" src="assets/guide-previews/ot2-pipette.webp" width="220" height="140" alt="Mounted Opentrons pipette" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">CubXL+ / PANDA · build and wiring <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/vial-capper-decapper-build.html">
+              <h4>Vial capper / decapper</h4>
+              <img class="guide-thumb" src="assets/guide-previews/vial-decapper.webp" width="220" height="140" alt="Printed vial capper and decapper mount" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">CubXL+ / PANDA · parts and assembly <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+          <h3>Calibration blocks</h3>
+          <div class="hardware-guides">
+            <a class="hardware-guide" href="docs/cub-calibration.html">
+              <h4>Cub calibration block</h4>
+              <img class="guide-thumb" src="assets/guide-previews/cub-calibration.webp" width="220" height="140" alt="Underside of the Cub calibration block" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">Compact platform <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/cubxl-calibration.html">
+              <h4>CubXL calibration block</h4>
+              <img class="guide-thumb" src="assets/guide-previews/cubxl-calibration.webp" width="220" height="140" alt="Underside of the CubXL calibration block" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">ASMI deck <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="hardware-guide" href="docs/cubxl-plus-calibration.html">
+              <h4>CubXL+ calibration block</h4>
+              <img class="guide-thumb" src="assets/guide-previews/cubxl-plus-calibration.webp" width="220" height="140" alt="Underside of the CubXL+ calibration block" loading="lazy" decoding="async" />
+              <span class="hardware-guide-meta">PANDA deck <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+        </div>
 
       </section>
     </main>

@@ -591,7 +591,7 @@ def render_overview(build):
 BUILDS = [
     {
         "key": "cub-asmi",
-        "preview": "cub-asmi.webp",
+        "preview": "cub-asmi-mounted-86526940.webp",
         "preview_size": (210, 140),
         "preview_alt": "Compact Cub with the side-mounted Vernier ASMI indenter",
         "name": "Cub + ASMI",

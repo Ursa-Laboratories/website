@@ -61,7 +61,7 @@
 }
 .guide-info { color: var(--muted); font-size: .92rem; line-height: 1.5; }
 .guide-info p { margin: 0 0 .45rem; }
-.guide-info .guide-function { color: #000; font-weight: 400; }
+.guide-info .guide-function { color: #000; font-weight: 700; }
 .guide-links {
   display: flex;
   flex-wrap: wrap;

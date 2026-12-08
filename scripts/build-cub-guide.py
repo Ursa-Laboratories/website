@@ -593,8 +593,8 @@ BUILDS = [
     {
         "key": "cub-asmi",
         "preview": "cub-asmi.webp",
-        "preview_size": (139, 140),
-        "preview_alt": "ASMI force sensor mounted on the compact Cub gantry",
+        "preview_size": (210, 140),
+        "preview_alt": "Compact Cub with the side-mounted Vernier ASMI indenter",
         "name": "Cub + ASMI",
         "title": "Build a Cub with the ASMI indenter",
         "gantry": "Genmitsu 3018-PROVer V2",

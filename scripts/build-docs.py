@@ -30,9 +30,9 @@ GUIDES = [
     {
         "src": "opentrons-pipette-setup.md",
         "out": "opentrons-pipette-setup.html",
-        "preview": "ot2-pipette.webp",
-        "preview_size": (53, 140),
-        "preview_alt": "Mounted Opentrons pipette",
+        "preview": "opentrons-p300-gen2.webp",
+        "preview_size": (38, 140),
+        "preview_alt": "Opentrons OT-2 P300 GEN2 single-channel pipette",
         "title": "Opentrons OT-2 Pipette Setup Guide",
         "eyebrow": "Build guide · CubXL+ / PANDA",
         "description": "Mount and wire an Opentrons OT-2 electronic pipette on a Cub gantry: BOM, printed parts, Arduino / TMC2209 control path, and commissioning steps.",
@@ -65,7 +65,6 @@ TEMPLATE = """<!doctype html>
         <img class="brand-wordmark" src="../assets/ursa-wordmark-white.svg" width="114" height="36" alt="Ursa" />
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="../index.html#instruments">Instruments</a>
         <a href="../index.html#compare">Hardware</a>
         <a href="../index.html#software">Software</a>
         <a href="../build.html" aria-current="page">Build It</a>

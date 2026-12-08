@@ -1478,6 +1478,12 @@ h3 {
 }
 
 /* Rendered build-guide pages (docs/) */
+.doc .guide-cover {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: .8rem 0 1rem;
+}
 .doc-breadcrumb {
   display: flex;
   gap: 0.6rem;
@@ -1757,12 +1763,11 @@ h3 {
 .build-process-head h3 a { color: var(--ink); text-decoration: none; }
 .build-process-head h3 a:hover { color: var(--blue); }
 .wiki-cards { list-style: none; padding: 0; margin: 1rem 0 2rem; display: grid; gap: .75rem; }
-.wiki-cards a { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; column-gap: .9rem; row-gap: .2rem; align-items: center; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; text-decoration: none; transition: border-color 160ms ease, transform 160ms ease; }
+.wiki-cards a { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .9rem; row-gap: .2rem; align-items: center; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; text-decoration: none; transition: border-color 160ms ease, transform 160ms ease; }
 .wiki-cards a:hover { border-color: var(--blue); transform: translateY(-1px); }
 .wiki-cards strong { color: var(--ink); font-size: 1.02rem; }
 .wiki-cards--compact { margin: 0; gap: .5rem; }
 .wiki-cards--compact a { padding: .7rem .9rem; }
-.wiki-card-time { color: var(--muted); font-size: .82rem; white-space: nowrap; }
 .wiki-card-sum { grid-column: 2 / -1; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .wiki-nav-letter { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: rgba(20, 87, 217, .1); color: var(--blue-dark); font-weight: 800; font-size: .85rem; }
 .wiki .doc-layout { grid-template-columns: 270px minmax(0, 1fr); }
@@ -1770,7 +1775,6 @@ h3 {
 .wiki-meta span { padding: .3rem .75rem; border-radius: 999px; background: rgba(20, 87, 217, .08); color: var(--blue-dark); font-size: .85rem; font-weight: 700; }
 .wiki-nav > ol > li > a { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); column-gap: .6rem; align-items: center; padding: .35rem 0; line-height: 1.3; }
 .wiki-nav > ol > li:first-child > a { grid-template-columns: 1fr; }
-.wiki-nav .wiki-nav-time { grid-column: 2; color: var(--muted); font-size: .75rem; font-weight: 600; }
 .wiki-nav a[aria-current="page"] { color: var(--blue); }
 .wiki-nav a[aria-current="page"] .wiki-nav-letter { background: var(--blue); color: #fff; }
 .wiki-nav li ol { list-style: none; margin: .3rem 0 .6rem 2.4rem; padding: 0 0 0 .8rem; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: .35rem; }

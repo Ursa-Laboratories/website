@@ -37,7 +37,6 @@ CUB_PARTS = [
         "slug": "cub-asmi-1-gantry",
         "letter": "A",
         "title": "Assemble the gantry",
-        "time": "4 hours",
         "summary": "Build the Genmitsu 3018-PROVer V2 kit exactly as Genmitsu describes, except for the spindle, acrylic baffle and cable ties noted below.",
         "need": [
             "Genmitsu 3018-PROVer V2 kit (includes the Allen wrenches, Phillips wrench, screws, T-nuts, limit switches and wire pack)",
@@ -94,7 +93,6 @@ CUB_PARTS = [
         "slug": "cub-asmi-2-sensor-mount",
         "letter": "B",
         "title": "Mount the ASMI force sensor",
-        "time": "90 minutes",
         "summary": "Clamp the Vernier force sensor in its printed mount and fit it to the gantry's Z axis. This is the ASMI's indenting head.",
         "need": [
             "Vernier Go Direct Force and Acceleration Sensor and its cable (<a href=\"https://www.vernier.com/product/go-direct-force-and-acceleration-sensor/\" target=\"_blank\" rel=\"noopener\">Vernier</a>)",
@@ -136,7 +134,6 @@ CUB_PARTS = [
         "slug": "cub-asmi-3-bring-up",
         "letter": "C",
         "title": "Bring up the gantry",
-        "time": "60 minutes",
         "summary": "Set the controller's firmware so the machine homes to the back-right-top corner and every axis moves the right way. CubOS relies on this and never flips axes in software.",
         "need": [
             "The assembled gantry, its 24 V power supply and the USB A-to-B cable",
@@ -192,7 +189,6 @@ CUB_PARTS = [
         "slug": "cub-asmi-4-install-cubos",
         "letter": "D",
         "title": "Install CubOS",
-        "time": "30 minutes",
         "summary": "Install CubOS, the software that runs the gantry and the force sensor, and open its Operator window.",
         "need": [
             "A Mac or a Windows PC with the gantry's USB cable plugged in",
@@ -228,7 +224,6 @@ CUB_PARTS = [
         "slug": "cub-asmi-5-calibrate",
         "letter": "E",
         "title": "Calibrate the gantry",
-        "time": "30 minutes",
         "summary": "Teach CubOS where the deck is and how far each axis can travel, using a printed calibration block and the indenter tip.",
         "need": [
             "Printed Cub calibration block and Cub calibration base (<a href=\"cub-calibration.html\">print and mounting guide</a>)",
@@ -264,7 +259,6 @@ CUB_PARTS = [
         "slug": "cub-asmi-6-labware",
         "letter": "F",
         "title": "Calibrate labware",
-        "time": "10 minutes per plate",
         "summary": "Record exactly where your 96-well plate sits so the indenter lands in the centre of every well.",
         "need": [
             "A 96-well plate, seated firmly in its holder on the deck",
@@ -299,7 +293,6 @@ CUBXL_GANTRY = {
     "slug": "cubxl-asmi-1-gantry",
     "letter": "A",
     "title": "Assemble the gantry",
-    "time": "6 hours",
     "summary": "Build the Genmitsu PROVerXL 4030 V2 kit, skipping the steps Ursa Labs has already done before shipping and everything to do with the spindle.",
     "need": [
         "Genmitsu PROVerXL 4030 V2 kit: XY axis base module, X-axis module with the XZ module and Z motor already fitted, X-axis motor, pre-wired X/Y drag chain, drag chain brackets, power supply, power cord and USB A-to-B cable",
@@ -348,7 +341,6 @@ CUBXL_SENSOR = {
     "slug": "cubxl-asmi-2-sensor-mount",
     "letter": "B",
     "title": "Mount the ASMI force sensor and plate holder",
-    "time": "90 minutes",
     "summary": "Clamp the Vernier force sensor in its printed mount, bolt it to the X-axis carriage, and fit the 96-well plate holder to the bed.",
     "need": [
         "Vernier Go Direct Force and Acceleration Sensor and its cable (<a href=\"https://www.vernier.com/product/go-direct-force-and-acceleration-sensor/\" target=\"_blank\" rel=\"noopener\">Vernier</a>)",
@@ -494,7 +486,6 @@ HEADER = """<!doctype html>
         <img class="brand-wordmark" src="../assets/ursa-wordmark-white.svg" width="114" height="36" alt="Ursa" />
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="../index.html#instruments">Instruments</a>
         <a href="../index.html#compare">Hardware</a>
         <a href="../index.html#software">Software</a>
         <a href="../build.html" aria-current="page">Build It</a>
@@ -533,7 +524,7 @@ def sidebar(build, current):
             sub = "<ol>" + "".join(f'<li><a href="#step-{i}">{escape(s[0])}</a></li>' for i, s in enumerate(p["steps"], 1)) + '<li><a href="#done">Check your work</a></li></ol>'
         items.append(
             f'<li class="{"is-current" if here else ""}"><a href="{p["slug"]}.html"{cur if here else ""}>'
-            f'<span class="wiki-nav-letter">{p["letter"]}</span>{escape(p["title"])}<span class="wiki-nav-time">{p["time"]}</span></a>{sub}</li>'
+            f'<span class="wiki-nav-letter">{p["letter"]}</span>{escape(p["title"])}</a>{sub}</li>'
         )
     return f'<aside class="doc-toc wiki-nav" aria-label="Build process"><p class="cad-group-label">{build["name"]} build</p><ol>{"".join(items)}</ol></aside>'
 
@@ -556,7 +547,7 @@ def render_part(build, idx, p):
     body = (
         f'<div class="section-heading narrow"><p class="eyebrow">Part {p["letter"]} of {len(build["parts"])} · {build["name"]}</p>'
         f'<h1 id="doc-title">{escape(p["title"])}</h1><p>{p["summary"]}</p>'
-        f'<p class="wiki-meta"><span>&#9201; {p["time"]}</span><span>{build["gantry"]}</span></p></div>'
+        f'<p class="wiki-meta"><span>{build["gantry"]}</span></p></div>'
         f'<div class="doc-layout">{sidebar(build, p)}<div class="doc-body">'
         f'<div class="wiki-need"><h2>What you need</h2><ul>{need}</ul></div>'
         f'<p>{p["intro"]}</p><h2>Steps</h2>{"".join(steps)}'
@@ -571,15 +562,18 @@ def render_overview(build):
     parts = build["parts"]
     cards = "".join(
         f'<li><a href="{p["slug"]}.html"><span class="wiki-nav-letter">{p["letter"]}</span><strong>{escape(p["title"])}</strong>'
-        f'<span class="wiki-card-time">{p["time"]}</span><span class="wiki-card-sum">{p["summary"]}</span></a></li>'
+        f'<span class="wiki-card-sum">{p["summary"]}</span></a></li>'
         for p in parts
     )
     first = parts[0]
     body = (
         f'<div class="section-heading narrow"><p class="eyebrow">Build process · {build["name"]}</p>'
         f'<h1 id="doc-title">{build["title"]}</h1>'
+        f'<img class="guide-cover" src="../assets/guide-previews/{build["preview"]}" '
+        f'width="{build["preview_size"][0]}" height="{build["preview_size"][1]}" '
+        f'alt="{escape(build["preview_alt"])}" decoding="async" />'
         f'<p>{build["intro"]} Work through the six parts in order; each ends with a short check so you know it worked before moving on.</p>'
-        f'<p class="wiki-meta"><span>&#9201; {build["total"]} total</span><span>No soldering</span><span>Mac or Windows</span></p></div>'
+        f'<p class="wiki-meta"><span>No soldering</span><span>Mac or Windows</span></p></div>'
         f'<div class="doc-layout">{sidebar(build, None)}<div class="doc-body">'
         f'<h2>The six parts</h2><ol class="wiki-cards">{cards}</ol>'
         + bom_table(build)
@@ -597,10 +591,12 @@ def render_overview(build):
 BUILDS = [
     {
         "key": "cub-asmi",
+        "preview": "cub-asmi.webp",
+        "preview_size": (210, 140),
+        "preview_alt": "Compact Cub with the side-mounted Vernier ASMI indenter",
         "name": "Cub + ASMI",
         "title": "Build a Cub with the ASMI indenter",
         "gantry": "Genmitsu 3018-PROVer V2",
-        "total": "About 8 hours",
         "intro": "Turn a Genmitsu 3018-PROVer V2 into an automated indentation tester that measures the mechanical properties of samples in a 96-well plate.",
         "description": "Step-by-step build of a Cub (Genmitsu 3018-PROVer V2) with the ASMI indenter: assembly, bring-up, CubOS install and calibration.",
         "tools": "The Allen wrenches and Phillips wrench included with the Genmitsu kit",
@@ -609,10 +605,12 @@ BUILDS = [
     },
     {
         "key": "cubxl-asmi",
+        "preview": "cubxl-asmi.webp",
+        "preview_size": (187, 140),
+        "preview_alt": "CubXL with an ASMI indenter above the plate holder",
         "name": "CubXL + ASMI",
         "title": "Build a CubXL with the ASMI indenter",
         "gantry": "Genmitsu PROVerXL 4030 V2",
-        "total": "About 10 hours",
         "intro": "Turn a Genmitsu PROVerXL 4030 V2 into a larger-format automated indentation tester, with room for several plates on its 400 × 300 mm bed.",
         "description": "Step-by-step build of a CubXL (Genmitsu PROVerXL 4030 V2) with the ASMI indenter: assembly, bring-up, CubOS install and calibration.",
         "tools": "The Allen wrenches and hexagonal lead-screw driver included with the Genmitsu kit",

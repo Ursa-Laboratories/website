@@ -20,6 +20,9 @@ GUIDES = [
     {
         "src": "vial-capper-decapper-build.md",
         "out": "vial-capper-decapper-build.html",
+        "preview": "vial-decapper.webp",
+        "preview_size": (115, 140),
+        "preview_alt": "Printed vial capper and decapper mount",
         "title": "Vial Capper / Decapper Build Guide",
         "eyebrow": "Build guide · CubXL+ / PANDA",
         "description": "Build the PANDA vial capper / decapper: BOM, magnetic cap fabrication, vial holder setup, Arduino wiring, and firmware notes.",
@@ -27,6 +30,9 @@ GUIDES = [
     {
         "src": "opentrons-pipette-setup.md",
         "out": "opentrons-pipette-setup.html",
+        "preview": "ot2-pipette.webp",
+        "preview_size": (53, 140),
+        "preview_alt": "Mounted Opentrons pipette",
         "title": "Opentrons OT-2 Pipette Setup Guide",
         "eyebrow": "Build guide · CubXL+ / PANDA",
         "description": "Mount and wire an Opentrons OT-2 electronic pipette on a Cub gantry: BOM, printed parts, Arduino / TMC2209 control path, and commissioning steps.",
@@ -78,6 +84,7 @@ TEMPLATE = """<!doctype html>
         <div class="section-heading narrow">
           <p class="eyebrow">{eyebrow}</p>
           <h1 id="doc-title">{title}</h1>
+          <img class="guide-cover" src="../assets/guide-previews/{preview}" width="{preview_width}" height="{preview_height}" alt="{preview_alt}" decoding="async" />
           <p>{lede}</p>
           <p class="doc-source">
             Source: <a href="{source_url}" target="_blank" rel="noopener">{source_name}</a> in the Cubware repository.
@@ -155,6 +162,10 @@ def render(guide):
 
     html = TEMPLATE.format(
         title=guide["title"],
+        preview=guide["preview"],
+        preview_width=guide["preview_size"][0],
+        preview_height=guide["preview_size"][1],
+        preview_alt=guide["preview_alt"],
         eyebrow=guide["eyebrow"],
         description=guide["description"],
         lede=lede,

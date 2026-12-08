@@ -1478,6 +1478,12 @@ h3 {
 }
 
 /* Rendered build-guide pages (docs/) */
+.doc .guide-cover {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: .8rem 0 1rem;
+}
 .doc-breadcrumb {
   display: flex;
   gap: 0.6rem;

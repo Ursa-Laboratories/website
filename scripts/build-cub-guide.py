@@ -578,6 +578,9 @@ def render_overview(build):
     body = (
         f'<div class="section-heading narrow"><p class="eyebrow">Build process · {build["name"]}</p>'
         f'<h1 id="doc-title">{build["title"]}</h1>'
+        f'<img class="guide-cover" src="../assets/guide-previews/{build["preview"]}" '
+        f'width="{build["preview_size"][0]}" height="{build["preview_size"][1]}" '
+        f'alt="{escape(build["preview_alt"])}" decoding="async" />'
         f'<p>{build["intro"]} Work through the six parts in order; each ends with a short check so you know it worked before moving on.</p>'
         f'<p class="wiki-meta"><span>&#9201; {build["total"]} total</span><span>No soldering</span><span>Mac or Windows</span></p></div>'
         f'<div class="doc-layout">{sidebar(build, None)}<div class="doc-body">'
@@ -597,6 +600,9 @@ def render_overview(build):
 BUILDS = [
     {
         "key": "cub-asmi",
+        "preview": "cub-asmi.webp",
+        "preview_size": (139, 140),
+        "preview_alt": "ASMI force sensor mounted on the compact Cub gantry",
         "name": "Cub + ASMI",
         "title": "Build a Cub with the ASMI indenter",
         "gantry": "Genmitsu 3018-PROVer V2",
@@ -609,6 +615,9 @@ BUILDS = [
     },
     {
         "key": "cubxl-asmi",
+        "preview": "cubxl-asmi.webp",
+        "preview_size": (187, 140),
+        "preview_alt": "CubXL with an ASMI indenter above the plate holder",
         "name": "CubXL + ASMI",
         "title": "Build a CubXL with the ASMI indenter",
         "gantry": "Genmitsu PROVerXL 4030 V2",

@@ -276,7 +276,7 @@
     download(fileName(draft.title) + "-review.txt", content, "text/plain");
     const link = document.createElement("a");
     link.href =
-      "https://github.com/Ursa-Laboratories/website/issues/new?title=" +
+      "https://github.com/Ursa-Laboratories/CubOS_Protocol_Library/issues/new?title=" +
       encodeURIComponent("Protocol contribution: " + draft.title);
     link.textContent = "Open a GitHub issue";
     link.target = "_blank";

@@ -77,5 +77,4 @@
 .guide-extras summary { cursor: pointer; font-weight: 650; }
 .guide-extras ol { padding-left: 1.5rem; margin: .6rem 0 0; }
 .guide-extras li { margin-top: .45rem; }
-.guide-extras li span { display: block; color: var(--muted); font-size: .8rem; }
 .hardware-guide-meta { margin-top: auto; color: var(--muted); font-size: .84rem; line-height: 1.4; }

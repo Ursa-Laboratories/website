@@ -30,6 +30,14 @@
   line-height: 1.25;
 }
 .station-guide h3 { font-size: 1.3rem; }
+@media (min-width: 38rem) {
+  .station-guide {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    row-gap: 0;
+  }
+}
 .hardware-guide h4 { font-size: 1.05rem; }
 .station-guide h3 a,
 .hardware-guide { color: inherit; text-decoration: none; }
@@ -53,27 +61,22 @@
 }
 .guide-info { color: var(--muted); font-size: .92rem; line-height: 1.5; }
 .guide-info p { margin: 0 0 .45rem; }
-.guide-info .guide-function { color: var(--ink); font-weight: 650; }
+.guide-info .guide-function { color: #000; font-weight: 400; }
 .guide-links {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: .5rem 1rem;
   padding-top: .75rem;
+  font-size: .88rem;
 }
-.guide-links,
-.guide-downloads { font-size: .88rem; }
-.guide-links a,
-.guide-downloads a { color: var(--blue-dark); text-underline-offset: .18em; }
+.guide-links a { color: var(--blue-dark); text-underline-offset: .18em; }
 .guide-open { font-weight: 700; }
 .guide-downloads {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: .3rem .7rem;
+  gap: .35rem .75rem;
   width: 100%;
   border-top: 1px solid var(--line);
-  margin-top: .85rem;
-  padding-top: .7rem;
+  margin-top: .6rem;
+  padding-top: .6rem;
 }
 .hardware-guide-meta { margin-top: auto; color: var(--muted); font-size: .84rem; line-height: 1.4; }
